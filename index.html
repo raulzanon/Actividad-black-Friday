@@ -1,0 +1,3115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Simulador educativo de consumo responsable y decisiones financieras.">
+<title>Black Friday Challenge 2.0 | Finance Challenge</title>
+
+<style>
+/* ==================================================
+   FINANCE CHALLENGE 2.0
+   Diseño Mobile First y alto contraste
+   ================================================== */
+
+:root {
+    color-scheme: dark;
+    --bg: #0b0e14;
+    --panel: #171e29;
+    --secondary: #283343;
+    --border: #64748b;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --gold: #ffcf53;
+    --green: #86efac;
+    --red: #fda4af;
+    --blue: #93c5fd;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+h1, h2, h3, h4, p {
+    margin-top: 0;
+    color: inherit;
+}
+
+h1 {
+    font-size: clamp(26px, 6vw, 42px);
+    line-height: 1.05;
+    font-weight: 950;
+    letter-spacing: -1.5px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -.7px;
+}
+
+h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+small, label, .muted, del {
+    color: var(--muted);
+}
+
+.gold { color: var(--gold); }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.blue { color: var(--blue); }
+.center { text-align: center; }
+
+header {
+    background: #07090d;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 18px;
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+main {
+    max-width: 1000px;
+    padding: 18px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 26px 0;
+}
+
+.hero h2 {
+    font-size: clamp(30px, 7vw, 46px);
+    font-weight: 950;
+    letter-spacing: -1.5px;
+}
+
+.hero-icon {
+    font-size: 65px;
+    margin: 12px 0;
+}
+
+.panel, .stat, .product, .character {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+}
+
+.panel {
+    margin: 14px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.stat {
+    padding: 12px;
+    min-width: 0;
+}
+
+.big {
+    font-size: clamp(19px, 5vw, 28px);
+    font-weight: 850;
+    letter-spacing: -.6px;
+    font-variant-numeric: tabular-nums;
+}
+
+button {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    margin: 7px 0;
+    background: var(--gold);
+    color: #111827;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .12s, filter .12s;
+}
+
+button:hover {
+    filter: brightness(1.06);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button.secondary {
+    background: var(--secondary);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+button.ghost {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--border);
+}
+
+button:disabled {
+    opacity: 1;
+    color: #cbd5e1;
+    background: #334155;
+    border-color: #64748b;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+input, select, textarea, option {
+    color: var(--text);
+    background: #0b0e14;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+    margin: 6px 0 14px;
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.character {
+    margin: 10px 0;
+}
+
+.character.active,
+.product.selected {
+    border: 2px solid var(--gold);
+    background: #292719;
+}
+
+.avatar {
+    font-size: 42px;
+}
+
+.product {
+    display: flex;
+    flex-direction: column;
+    padding: 11px;
+    min-width: 0;
+}
+
+.product h3 {
+    font-size: 15px;
+}
+
+.product button {
+    font-size: 12px;
+    padding: 9px 5px;
+}
+
+.product-actions {
+    margin-top: auto;
+}
+
+.photo {
+    min-height: 115px;
+    background: #e2e8f0;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    margin: 10px 0;
+}
+
+.photo svg {
+    width: 100%;
+    max-height: 115px;
+}
+
+.discount {
+    align-self: flex-start;
+    background: #be123c;
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: 850;
+    font-size: 12px;
+}
+
+.circular {
+    background: #166534;
+    color: #ffffff;
+}
+
+.stars {
+    color: var(--gold);
+    font-size: 12px;
+    margin: 3px 0 8px;
+}
+
+.line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #475569;
+}
+
+.line:last-child {
+    border-bottom: 0;
+}
+
+.line b {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    height: 9px;
+    border-radius: 10px;
+    background: #334155;
+    margin: 7px 0 15px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.progress {
+    display: flex;
+    gap: 5px;
+    margin-top: 15px;
+}
+
+.progress span {
+    flex: 1;
+    height: 5px;
+    border-radius: 5px;
+    background: #334155;
+}
+
+.progress .done {
+    background: var(--green);
+}
+
+.progress .active {
+    background: var(--gold);
+}
+
+.alert {
+    color: #fef3c7;
+    background: #352a13;
+    border: 1px solid #d6a440;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+}
+
+.success {
+    color: #dcfce7;
+    background: #16382a;
+    border: 1px solid #4ade80;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+}
+
+.sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: #0b0e14;
+    border-top: 1px solid var(--border);
+    padding: 10px 0;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    margin-top: 15px;
+}
+
+.chat {
+    background: #111c25;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 14px 0;
+}
+
+.chat-header {
+    background: #223443;
+    color: #ffffff;
+    padding: 14px;
+    font-weight: 800;
+}
+
+.bubble {
+    background: #2b3c4c;
+    color: #f8fafc;
+    margin: 14px;
+    padding: 14px;
+    border-radius: 3px 13px 13px 13px;
+}
+
+.bubble small {
+    display: block;
+    margin-top: 8px;
+}
+
+.receipt {
+    background: #f8fafc;
+    color: #172033;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+}
+
+.receipt * {
+    color: #172033;
+}
+
+.receipt .line {
+    border-color: #94a3b8;
+}
+
+.history {
+    background: #0b0e14;
+    color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px;
+    margin-top: 9px;
+}
+
+.score {
+    color: var(--gold);
+    font-size: 76px;
+    font-weight: 950;
+    line-height: 1.1;
+    letter-spacing: -4px;
+}
+
+.chip {
+    display: inline-block;
+    background: #283343;
+    color: #e2e8f0;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 12px;
+    margin: 4px;
+}
+
+details {
+    margin: 10px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--text);
+    padding: 8px 0;
+}
+
+footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    padding: 25px 15px;
+}
+
+.timer {
+    font-size: 30px;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    font-weight: 850;
+}
+
+::selection {
+    background: var(--gold);
+    color: #111827;
+}
+
+@media (min-width: 700px) {
+    .shopgrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .character-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    button {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<noscript>
+    Esta aplicación necesita JavaScript para funcionar.
+</noscript>
+
+<script>
+"use strict";
+
+/* ==================================================
+   1. CONFIGURACIÓN GENERAL
+   ================================================== */
+
+const CONFIG = {
+    version: 3,
+    initialCash: 30000,
+    emergencyFund: 3000,
+    monthlyIncome: 6000,
+    monthlyExpenses: 2500,
+    freeShipping: 8000,
+    shippingCost: 499,
+    promotionMinimum: 15000,
+    storageKey: "finance-challenge-black-friday-v2.1"
+};
+
+/*
+Todos los importes del motor financiero se almacenan
+en céntimos para evitar errores de redondeo.
+*/
+
+/* ==================================================
+   2. CATÁLOGO DE PRODUCTOS
+   ================================================== */
+
+const PRODUCTS = [
+    ["Zapatillas Urban", "👟", 100, 60, 78, "Calzado", "shoes"],
+    ["Auriculares Pro X", "🎧", 80, 40, 40, "Tecnología", "audio"],
+    ["Smartphone Nova", "📱", 350, 245, 299, "Tecnología", "phone"],
+    ["Videojuego Ultimate", "🎮", 60, 30, 39, "Ocio", "game"],
+    ["Sudadera Street", "🧥", 50, 35, 45, "Moda", "hoodie"],
+    ["Smartwatch Fit", "⌚", 120, 60, 70, "Tecnología", "watch"],
+    ["Altavoz Wave", "🔊", 60, 30, 30, "Tecnología", "speaker"],
+    ["Perfume Essence", "🧴", 75, 30, 45, "Moda", "perfume"],
+    ["Mochila Explorer", "🎒", 50, 20, 35, "Accesorios", "bag"],
+    ["Vaqueros Denim", "👖", 60, 45, 50, "Moda", "jeans"],
+    ["Teclado Gaming RGB", "⌨️", 100, 30, 30, "Tecnología", "keyboard"],
+    ["Batería portátil", "🔋", 40, 20, 25, "Tecnología", "battery"],
+    ["Ratón gaming", "🖱️", 50, 25, 32, "Tecnología", "mouse"],
+    ["Camiseta Urban", "👕", 30, 15, 20, "Moda", "shirt"],
+    ["Balón deportivo", "⚽", 40, 22, 30, "Deporte", "ball"],
+    ["Botella reutilizable", "💧", 25, 12, 15, "Deporte", "bottle"],
+    ["Gafas de sol", "🕶️", 50, 25, 30, "Accesorios", "glasses"],
+    ["Maleta de cabina", "🧳", 90, 45, 60, "Accesorios", "suitcase"],
+    ["Libro de aventuras", "📚", 20, 12, 15, "Ocio", "book"],
+    ["Chaqueta ligera", "🧥", 90, 50, 65, "Moda", "jacket"],
+    ["Reparar mochila", "🧵", 0, 6, 6, "Circular", "bag"],
+    ["Mochila de segunda mano", "🎒", 0, 12, 12, "Circular", "bag"],
+    ["Reparar teclado", "🛠️", 0, 12, 12, "Circular", "keyboard"],
+    ["Zapatillas de segunda mano", "👟", 0, 25, 25, "Circular", "shoes"]
+].map((p, id) => ({
+    id,
+    name: p[0],
+    icon: p[1],
+    original: p[2] * 100,
+    price: p[3] * 100,
+    historical: p[4] * 100,
+    category: p[5],
+    need: p[6]
+}));
+
+/* ==================================================
+   3. PERSONAJES
+   ================================================== */
+
+const CHARACTERS = [
+    {
+        name: "Alex",
+        role: "Gamer",
+        icon: "🎮",
+        goal: "Mejorar mi ordenador",
+        target: 15000,
+        needs: { keyboard: 10, mouse: 10, audio: 5 },
+        story: "Varias teclas de tu teclado fallan. Tu ratón funciona mal y tus auriculares tienen un lado averiado. Quieres mejorar tu ordenador dentro de dos meses."
+    },
+    {
+        name: "Dani",
+        role: "Deportista",
+        icon: "🏃",
+        goal: "Competición deportiva",
+        target: 15000,
+        needs: { shoes: 10, ball: 10, bottle: 5 },
+        story: "Tus zapatillas están desgastadas y tu balón pierde aire. No tienes botella reutilizable. Quieres participar en una competición dentro de dos meses."
+    },
+    {
+        name: "Sam",
+        role: "Viajero",
+        icon: "✈️",
+        goal: "Viaje con amigos",
+        target: 15000,
+        needs: { bag: 10, shoes: 10, battery: 5 },
+        story: "Tu mochila tiene la cremallera rota, tus zapatillas están deterioradas y no tienes batería portátil. Quieres viajar con amigos dentro de dos meses."
+    },
+    {
+        name: "Cris",
+        role: "Moda y música",
+        icon: "🎵",
+        goal: "Festival de música",
+        target: 15000,
+        needs: { jeans: 10, jacket: 10, hoodie: 5 },
+        story: "Tus vaqueros están desgastados y necesitas una chaqueta. Tienes pocas sudaderas. Quieres asistir a un festival dentro de dos meses."
+    }
+];
+
+/* ==================================================
+   4. ACONTECIMIENTOS
+   ================================================== */
+
+const NEGATIVE_EVENTS = [
+    ["Pantalla rota", 75, "Tu móvil necesita una reparación urgente."],
+    ["Tu objetivo se encarece", 35, "El coste de tu plan aumenta inesperadamente.", true],
+    ["Dentista", 60, "Necesitas afrontar un tratamiento dental."],
+    ["Dinero perdido", 30, "Has perdido parte del dinero de tu cartera."],
+    ["Bicicleta averiada", 45, "Necesitas reparar tu bicicleta."],
+    ["Material académico", 40, "Debes comprar material para clase."],
+    ["Gafas rotas", 45, "Necesitas sustituir tus gafas."],
+    ["Transporte extra", 25, "Debes afrontar un gasto de transporte."],
+    ["Reparación urgente", 55, "Se ha averiado algo que utilizas diariamente."],
+    ["Gasto familiar", 30, "Debes afrontar un gasto personal imprevisto."]
+];
+
+const POSITIVE_EVENTS = [
+    ["Regalo de cumpleaños", 40],
+    ["Venta de ropa usada", 30],
+    ["Ayuda con clases", 25],
+    ["Devolución de un amigo", 20],
+    ["Regalo familiar", 50],
+    ["Tarea puntual", 35],
+    ["Venta de un videojuego", 20],
+    ["Premio de un concurso", 45],
+    ["Venta de libros", 25],
+    ["Ingreso extraordinario", 30]
+];
+
+const TEMPTATIONS = [
+    ["Concierto", 45, "¡Vamos todos! Solo faltas tú."],
+    ["Cena con amigos", 25, "Hemos reservado mesa. ¿Te apuntas?"],
+    ["Cyber Monday", 35, "¡Una última oferta exclusiva!"],
+    ["Regalo conjunto", 20, "¿Ponemos dinero entre todos?"],
+    ["Suscripción digital", 24, "Tres meses de entretenimiento."],
+    ["Cine y cena", 30, "Tenemos un plan para el sábado."],
+    ["Excursión", 40, "¡Será una experiencia increíble!"],
+    ["Camiseta limitada", 28, "Quedan muy pocas unidades."],
+    ["Evento deportivo", 35, "Tenemos entradas."],
+    ["Merienda y ocio", 18, "¿Te vienes esta tarde?"]
+];
+
+/* ==================================================
+   5. CUESTIONARIO
+   ================================================== */
+
+const QUESTIONS = [
+    {
+        text: "Compras algo que no necesitabas por 30 € en lugar de 60 €. ¿Qué ha ocurrido?",
+        options: [
+            "Has ahorrado necesariamente 30 €.",
+            "Has gastado 30 € en algo no planificado.",
+            "Has ganado 30 €."
+        ],
+        correct: 1,
+        explanation: "Un descuento no equivale automáticamente a ahorro."
+    },
+    {
+        text: "Un móvil cuesta 245 € al contado o 12 cuotas de 25 €. ¿Cuánto pagarías financiándolo?",
+        options: ["245 €", "270 €", "300 €"],
+        correct: 2,
+        explanation: "12 × 25 = 300 €. La financiación cuesta 55 € adicionales."
+    },
+    {
+        text: "¿Qué representa el coste de oportunidad?",
+        options: [
+            "El valor de la mejor alternativa a la que renuncias.",
+            "El descuento de una compra.",
+            "La cantidad que te presta el banco."
+        ],
+        correct: 0,
+        explanation: "Elegir una opción implica renunciar a otras."
+    },
+    {
+        text: "¿Qué intenta provocar el mensaje «Solo quedan dos unidades»?",
+        options: [
+            "Una garantía de calidad.",
+            "Sensación de escasez y urgencia.",
+            "Una reducción de intereses."
+        ],
+        correct: 1,
+        explanation: "La escasez puede hacer que compres sin reflexionar."
+    },
+    {
+        text: "Recibes un préstamo de 100 € y debes devolver 120 €. ¿Cuál es su coste?",
+        options: ["0 €", "100 €", "20 €"],
+        correct: 2,
+        explanation: "Recibes 100 €, pero pagarás 20 € adicionales."
+    },
+    {
+        text: "¿Para qué sirve un fondo de emergencia?",
+        options: [
+            "Aprovechar cualquier oferta.",
+            "Afrontar gastos imprevistos.",
+            "Comprar siempre a crédito."
+        ],
+        correct: 1,
+        explanation: "La reserva protege tus objetivos frente a acontecimientos inesperados."
+    },
+    {
+        text: "Un producto costaba 30 €, después subió a 100 € y hoy cuesta 30 €. ¿Cuánto ahorras respecto al menor precio previo?",
+        options: ["70 €", "30 €", "0 €"],
+        correct: 2,
+        explanation: "El precio actual coincide con el menor precio anterior."
+    },
+    {
+        text: "Comprar ahora y pagar dentro de 30 días sin intereses significa que...",
+        options: [
+            "Tendrás una obligación de pago futura.",
+            "El producto es gratis.",
+            "Tu capacidad económica ha aumentado."
+        ],
+        correct: 0,
+        explanation: "Aplazar un pago no elimina el gasto."
+    },
+    {
+        text: "¿Qué haces ante un SMS sospechoso de una empresa de paquetería?",
+        options: [
+            "Pagar desde el enlace.",
+            "Verificar el pedido por canales oficiales.",
+            "Enviar mis datos personales."
+        ],
+        correct: 1,
+        explanation: "No utilices el enlace ni facilites información personal."
+    },
+    {
+        text: "¿Qué caracteriza a un consumo responsable?",
+        options: [
+            "Comprar siempre lo más barato.",
+            "No comprar nunca nada.",
+            "Considerar necesidades, recursos y alternativas."
+        ],
+        correct: 2,
+        explanation: "La planificación, la utilidad y la sostenibilidad importan más que acumular descuentos."
+    }
+];
+
+/* ==================================================
+   6. UTILIDADES Y ESTADO DEL JUEGO
+   ================================================== */
+
+const app = document.getElementById("app");
+
+const money = cents =>
+    new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR"
+    }).format(cents / 100);
+
+const escapeHTML = value =>
+    String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+let state = null;
+let savedGame = null;
+let storageAvailable = true;
+let alternative = -1;
+let timerInterval = null;
+let notice = "";
+
+let home = {
+    alias: "",
+    code: "",
+    character: 2,
+    mode: "express"
+};
+
+try {
+    const saved = JSON.parse(
+        localStorage.getItem(CONFIG.storageKey) || "null"
+    );
+
+    if (
+        saved &&
+        saved.version === CONFIG.version &&
+        saved.stage >= 1 &&
+        saved.stage <= 12 &&
+        Array.isArray(saved.owned) &&
+        Array.isArray(saved.debts)
+    ) {
+        savedGame = saved;
+    }
+} catch (error) {
+    storageAvailable = false;
+}
+
+function seededRandom(code) {
+    let seed = 2166136261;
+
+    for (let i = 0; i < code.length; i++) {
+        seed = Math.imul(
+            seed ^ code.charCodeAt(i),
+            16777619
+        );
+    }
+
+    return function () {
+        seed = (
+            Math.imul(seed, 1664525) + 1013904223
+        ) >>> 0;
+
+        return seed / 4294967296;
+    };
+}
+
+function newGame(alias, code, character, mode) {
+    const random = seededRandom(code);
+
+    return {
+        version: CONFIG.version,
+        alias,
+        code,
+        character,
+        mode,
+
+        stage: 1,
+        cash: CONFIG.initialCash,
+        plan: 12000,
+        target: CHARACTERS[character].target,
+        goalPaid: false,
+        goalMissed: false,
+        reserve: CONFIG.emergencyFund,
+
+        cart: [],
+        owned: [],
+        debts: [],
+        transactions: [],
+        investigated: [],
+        expandedHistory: [],
+        category: "Todos",
+
+        events: [
+            Math.floor(random() * NEGATIVE_EVENTS.length),
+            Math.floor(random() * POSITIVE_EVENTS.length),
+            Math.floor(random() * TEMPTATIONS.length)
+        ],
+
+        eventStep: 0,
+        promotion: false,
+        refund: 0,
+        originalShipping: 0,
+        originalOrder: [],
+        deferredUsed: false,
+        financeUsed: false,
+        loanUsed: false,
+        fraud: null,
+        temptationAccepted: null,
+        hadArrears: false,
+
+        month: 0,
+        months: [],
+        answers: [],
+        reflection: "",
+        promoStart: null
+    };
+}
+
+function saveGame() {
+    if (!state) return;
+
+    savedGame = state;
+
+    try {
+        localStorage.setItem(
+            CONFIG.storageKey,
+            JSON.stringify(state)
+        );
+    } catch (error) {
+        storageAvailable = false;
+    }
+}
+
+function character() {
+    return CHARACTERS[state.character];
+}
+
+function log(description, amount) {
+    state.transactions.push({ description, amount });
+}
+
+function debtTotal() {
+    return state.debts.reduce(
+        (sum, debt) => sum + debt.remaining, 0
+    );
+}
+
+function netBalance() {
+    return state.cash - debtTotal();
+}
+
+function pendingGoal() {
+    return state.goalPaid ? 0 : state.target;
+}
+
+function finalMargin() {
+    return netBalance() - pendingGoal() - state.reserve;
+}
+
+function isOwned(id) {
+    return state.owned.some(item => item.id === id);
+}
+
+function cartTotal() {
+    return state.cart.reduce(
+        (sum, id) => sum + PRODUCTS[id].price, 0
+    );
+}
+
+function shipping(total) {
+    return total === 0 || total >= CONFIG.freeShipping
+        ? 0
+        : CONFIG.shippingCost;
+}
+
+function eligiblePurchases() {
+    return state.owned
+        .filter(item =>
+            item.mode === "cash" &&
+            PRODUCTS[item.id].original > 0
+        )
+        .reduce((sum, item) => sum + item.price, 0);
+}
+
+/* ==================================================
+   7. MOTOR FINANCIERO
+   ================================================== */
+
+function purchase(id, mode, round) {
+    const product = PRODUCTS[id];
+
+    if (!product || isOwned(id)) return false;
+
+    const price = product.price;
+    let contractualTotal = price;
+
+    if (mode === "cash") {
+        if (state.cash < price) return false;
+
+        state.cash -= price;
+        log("Compra: " + product.name, -price);
+
+    } else {
+        contractualTotal =
+            mode === "finance" ? 30000 : price;
+
+        state.debts.push({
+            productId: id,
+            name: product.name,
+            total: contractualTotal,
+            remaining: contractualTotal,
+            installment: mode === "finance" ? 2500 : price,
+            arrears: 0,
+            cost: contractualTotal - price
+        });
+
+        log(
+            "Compra con pago futuro: " + product.name,
+            money(contractualTotal) + " pendientes"
+        );
+    }
+
+    state.owned.push({
+        id,
+        mode,
+        round,
+        price,
+        contractualTotal
+    });
+
+    return true;
+}
+
+function acceptLoan() {
+    if (state.loanUsed) return;
+
+    state.cash += 10000;
+    state.loanUsed = true;
+
+    state.debts.push({
+        productId: -1,
+        name: "Préstamo personal",
+        total: 12000,
+        remaining: 12000,
+        installment: 3000,
+        arrears: 0,
+        cost: 2000
+    });
+
+    log("Préstamo recibido", 10000);
+    log("Devolución comprometida", "120,00 €");
+}
+
+function debtDue(debt) {
+    return Math.min(
+        debt.remaining,
+        debt.installment + debt.arrears
+    );
+}
+
+function closeMonth() {
+    const names = ["Diciembre", "Enero", "Febrero"];
+    const name = names[state.month];
+
+    let notes = [];
+
+    state.cash += CONFIG.monthlyIncome;
+    log(name + " · Ingresos", CONFIG.monthlyIncome);
+
+    state.cash -= CONFIG.monthlyExpenses;
+    log(name + " · Gastos ordinarios", -CONFIG.monthlyExpenses);
+
+    if (state.cash < 0) {
+        state.hadArrears = true;
+    }
+
+    for (const debt of state.debts) {
+        if (debt.remaining <= 0) continue;
+
+        const due = debtDue(debt);
+        const payment = Math.min(
+            Math.max(state.cash, 0),
+            due
+        );
+
+        state.cash -= payment;
+        debt.remaining -= payment;
+        debt.arrears = due - payment;
+
+        if (payment > 0) {
+            log(name + " · Cuota " + debt.name, -payment);
+        }
+
+        if (debt.arrears > 0) {
+            state.hadArrears = true;
+
+            notes.push(
+                "Cuota pendiente de " + debt.name +
+                ": " + money(debt.arrears)
+            );
+        }
+    }
+
+    // El objetivo vence al terminar enero.
+    if (state.month === 1) {
+        if (state.cash >= state.target) {
+            state.cash -= state.target;
+            state.goalPaid = true;
+
+            log("Objetivo realizado", -state.target);
+
+            notes.push("Has conseguido realizar tu objetivo.");
+        } else {
+            state.goalMissed = true;
+
+            notes.push(
+                "No tienes suficiente dinero para realizar " +
+                "tu objetivo en la fecha prevista."
+            );
+        }
+    }
+
+    state.months.push({
+        name,
+        cash: state.cash,
+        debt: debtTotal(),
+        notes
+    });
+
+    state.month++;
+
+    if (state.month >= 3) {
+        state.stage = 8;
+    }
+}
+
+function totalShoppingCost() {
+    return state.owned.reduce(
+        (sum, item) => sum + item.contractualTotal, 0
+    ) + state.originalShipping - state.refund;
+}
+
+function needsScore(items = state.owned) {
+    const satisfied = new Set(
+        items.map(item => PRODUCTS[item.id].need)
+    );
+
+    return [...satisfied].reduce(
+        (sum, need) => sum + (character().needs[need] || 0),
+        0
+    );
+}
+
+/* ==================================================
+   8. PUNTUACIÓN
+   ================================================== */
+
+function calculateScore() {
+    const net = netBalance();
+
+    let goalPoints;
+
+    if (state.goalPaid) {
+        goalPoints = 30;
+    } else if (state.goalMissed) {
+        // El objetivo no se cumplió en su fecha.
+        goalPoints = net >= state.target ? 20
+            : net >= state.target - 5000 ? 10 : 0;
+    } else {
+        goalPoints = net >= state.target ? 30
+            : net >= state.target - 2500 ? 20
+            : net >= state.target - 5000 ? 10 : 0;
+    }
+
+    const remaining = net - pendingGoal();
+
+    const reservePoints = remaining >= state.reserve ? 20
+        : remaining >= 1500 ? 10 : 0;
+
+    const usefulPoints = needsScore();
+
+    let debtPoints = 0;
+
+    if (
+        !state.hadArrears &&
+        state.cash >= 0 &&
+        net >= 0
+    ) {
+        if (state.debts.length === 0) {
+            debtPoints = 15;
+        } else if (state.debts.some(debt => debt.cost > 0)) {
+            debtPoints = 5;
+        } else {
+            debtPoints = 10;
+        }
+    }
+
+    const knowledgePoints = state.answers.reduce(
+        (sum, answer, index) =>
+            sum + (answer === QUESTIONS[index].correct ? 1 : 0),
+        0
+    );
+
+    const values = [
+        goalPoints,
+        reservePoints,
+        usefulPoints,
+        debtPoints,
+        knowledgePoints
+    ];
+
+    return {
+        values,
+        total: values.reduce((a, b) => a + b, 0)
+    };
+}
+
+function profile(score) {
+    if (score >= 85) return "Estratega financiero";
+    if (score >= 65) return "Consumidor consciente";
+    if (score >= 40) return "Aprendiz financiero";
+    return "Un nuevo plan financiero";
+}
+
+function goalProtected() {
+    return state.goalPaid ||
+        (!state.goalMissed && netBalance() >= state.target);
+}
+
+function getBadges() {
+    const score = calculateScore().total;
+
+    return [
+        ["🕵️ Detective de ofertas", state.investigated.length >= 3],
+
+        ["🔍 Precio bajo control",
+            state.owned.some(x => PRODUCTS[x.id].original > 0) &&
+            state.owned.every(x => {
+                const p = PRODUCTS[x.id];
+                return p.original === 0 ||
+                    p.price < p.historical;
+            })
+        ],
+
+        ["♻️ Consumo circular",
+            state.owned.some(x => PRODUCTS[x.id].category === "Circular")
+        ],
+
+        ["🔐 Cazador de fraudes", state.fraud === "verify"],
+        ["🛡️ Colchón financiero", finalMargin() >= 0],
+        ["🎯 Misión cumplida", goalProtected()],
+        ["🔓 Sin deudas", debtTotal() === 0 && state.cash >= 0],
+        ["🧠 Experto financiero", scoreKnowledge() === 10],
+        ["🦉 Mente fría", !state.loanUsed && !state.financeUsed],
+        ["💎 Maestro del presupuesto", score >= 95],
+        ["🏆 Black Friday Master", score === 100],
+        ["🧘 Anti-FOMO", state.temptationAccepted === false],
+        ["🛒 Cesta planificada", totalShoppingCost() <= state.plan],
+        ["⭐ Necesidades cubiertas", needsScore() === 25],
+        ["📖 Aprendiz activo", scoreKnowledge() >= 8]
+    ];
+}
+
+function scoreKnowledge() {
+    return state.answers.reduce(
+        (sum, answer, index) =>
+            sum + (answer === QUESTIONS[index].correct ? 1 : 0),
+        0
+    );
+}
+
+/* ==================================================
+   9. COMPONENTES VISUALES
+   ================================================== */
+
+function button(text, action, style = "", disabled = false) {
+    return `
+        <button
+            type="button"
+            data-action="${action}"
+            class="${style}"
+            ${disabled ? "disabled" : ""}
+        >${text}</button>
+    `;
+}
+
+function line(label, value) {
+    return `
+        <div class="line">
+            <span>${label}</span>
+            <b>${value}</b>
+        </div>
+    `;
+}
+
+function stat(label, amount, color = "") {
+    return `
+        <div class="stat">
+            <small>${label}</small>
+            <div class="big ${color}">${money(amount)}</div>
+        </div>
+    `;
+}
+
+function progressBar(percent) {
+    return `
+        <div class="bar" role="progressbar"
+             aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="${Math.round(percent)}">
+            <span style="width:${Math.max(0, Math.min(100, percent))}%"></span>
+        </div>
+    `;
+}
+
+function dashboard() {
+    return `
+        <div class="grid">
+            ${stat("Saldo disponible", state.cash,
+                state.cash < 0 ? "red" : "green")}
+            ${stat("Pagos pendientes", debtTotal(),
+                debtTotal() > 0 ? "red" : "")}
+            ${stat(state.goalPaid ? "Objetivo realizado" : character().goal,
+                state.target)}
+            ${stat("Reserva deseada", state.reserve)}
+        </div>
+    `;
+}
+
+function header() {
+    return `
+        <header>
+            <div class="header-inner">
+                <div class="eyebrow">
+                    Finance Challenge · Episodio 01
+                </div>
+
+                <h1>BLACK FRIDAY <span class="gold">2.0</span></h1>
+
+                <small>
+                    ${state
+                        ? escapeHTML(state.alias) +
+                          " · " + character().role +
+                          " · " + state.mode.toUpperCase()
+                        : "Finanzas Responsables · 1.º Bachillerato"}
+                </small>
+
+                ${state ? `
+                    <div class="progress" aria-label="Progreso de partida">
+                        ${Array.from({ length: 12 }, (_, i) =>
+                            `<span class="${
+                                i + 1 < state.stage ? "done" :
+                                i + 1 === state.stage ? "active" : ""
+                            }"></span>`
+                        ).join("")}
+                    </div>
+                ` : ""}
+            </div>
+        </header>
+    `;
+}
+
+function mission(number, name, title) {
+    return `
+        <div class="eyebrow">
+            Misión ${String(number).padStart(2, "0")} · ${name}
+        </div>
+        <h2>${title}</h2>
+    `;
+}
+
+function chat(sender, message, icon = "💬") {
+    return `
+        <div class="chat">
+            <div class="chat-header">
+                ${icon} ${sender} · Simulación
+            </div>
+            <div class="bubble">
+                ${message}
+                <small>12:42</small>
+            </div>
+        </div>
+    `;
+}
+
+/* ==================================================
+   10. ILUSTRACIONES DE PRODUCTOS
+   ================================================== */
+
+function productArt(product) {
+    let drawing = "";
+
+    switch (product.need) {
+        case "phone":
+            drawing = `
+                <rect x="43" y="7" width="54" height="85"
+                    rx="8" fill="#172033"/>
+                <rect x="47" y="13" width="46" height="73"
+                    rx="5" fill="#50779e"/>
+                <circle cx="70" cy="12" r="2" fill="#ffffff"/>
+                <circle cx="70" cy="89" r="2" fill="#94a3b8"/>
+            `;
+            break;
+
+        case "audio":
+            drawing = `
+                <path d="M34 57 V42 A36 36 0 0 1 106 42 V57"
+                    stroke="#202938" stroke-width="10" fill="none"/>
+                <rect x="25" y="47" width="24" height="39"
+                    rx="10" fill="#334155"/>
+                <rect x="91" y="47" width="24" height="39"
+                    rx="10" fill="#334155"/>
+            `;
+            break;
+
+        case "shoes":
+            drawing = `
+                <path d="M20 70 L39 39 Q50 31 60 49 L82 64
+                    Q114 65 124 76 L124 84 H20 Z"
+                    fill="#ffffff" stroke="#475569" stroke-width="2"/>
+                <path d="M25 79 H122 M49 50 L64 63
+                    M57 46 L72 58 M65 44 L80 56"
+                    stroke="#64748b" stroke-width="3"/>
+            `;
+            break;
+
+        case "bag":
+            drawing = `
+                <path d="M54 23 V16 Q70 6 86 16 V23"
+                    stroke="#334155" stroke-width="6" fill="none"/>
+                <rect x="38" y="23" width="64" height="67"
+                    rx="18" fill="#334155"/>
+                <rect x="47" y="57" width="46" height="26"
+                    rx="7" fill="#526b83"/>
+                <path d="M47 48 H93"
+                    stroke="#cbd5e1" stroke-width="2"/>
+            `;
+            break;
+
+        case "keyboard":
+            drawing = `
+                <rect x="12" y="33" width="116" height="43"
+                    rx="6" fill="#172033"/>
+                ${Array.from({ length: 36 }, (_, i) => `
+                    <rect
+                        x="${18 + (i % 12) * 9}"
+                        y="${39 + Math.floor(i / 12) * 10}"
+                        width="7" height="7" rx="1"
+                        fill="${[
+                            "#86efac", "#60a5fa",
+                            "#fda4af", "#ffcf53"
+                        ][i % 4]}"
+                    />
+                `).join("")}
+                <rect x="45" y="69" width="50" height="3"
+                    fill="#64748b"/>
+            `;
+            break;
+
+        default:
+            drawing = `
+                <text x="70" y="68" text-anchor="middle"
+                    font-size="54" fill="#172033">
+                    ${product.icon}
+                </text>
+            `;
+    }
+
+    return `
+        <div class="photo">
+            <svg viewBox="0 0 140 100"
+                 role="img"
+                 aria-label="${product.name}">
+                <ellipse cx="70" cy="92" rx="54" ry="5"
+                    fill="#94a3b8" opacity=".35"/>
+                ${drawing}
+            </svg>
+        </div>
+    `;
+}
+
+function historyChart(product) {
+    const values = [
+        product.historical + 500,
+        product.historical,
+        product.historical + 1000,
+        product.historical,
+        product.original,
+        product.price
+    ];
+
+    const maximum = Math.max(...values, 1);
+
+    const points = values.map(
+        (value, i) =>
+            `${14 + i * 44},${90 - value / maximum * 68}`
+    ).join(" ");
+
+    const reduction = Math.round(
+        (1 - product.price / product.historical) * 100
+    );
+
+    return `
+        <div class="history">
+            <small>Historial ficticio de los últimos 30 días</small>
+
+            <svg viewBox="0 0 250 110" width="100%"
+                 role="img" aria-label="Historial de precios">
+                <path d="M14 12 V90 H240"
+                    fill="none" stroke="#64748b"/>
+                <polyline points="${points}"
+                    fill="none" stroke="#ffcf53" stroke-width="3"/>
+
+                ${values.map((value, i) => `
+                    <circle
+                        cx="${14 + i * 44}"
+                        cy="${90 - value / maximum * 68}"
+                        r="3" fill="#86efac"
+                    />
+                `).join("")}
+
+                <text x="14" y="105" fill="#cbd5e1" font-size="9">
+                    Hace 30 días
+                </text>
+                <text x="215" y="105" fill="#cbd5e1" font-size="9">
+                    Hoy
+                </text>
+            </svg>
+
+            <small>
+                Menor precio anterior:
+                <b>${money(product.historical)}</b>
+            </small>
+
+            <p class="${reduction > 0 ? "green" : "red"}">
+                ${reduction > 0
+                    ? "Rebaja frente al mínimo: " + reduction + " %"
+                    : "No existe rebaja frente al mínimo anterior."}
+            </p>
+        </div>
+    `;
+}
+
+function productCard(product) {
+    const selected = state.cart.includes(product.id);
+    const opened = state.expandedHistory.includes(product.id);
+
+    const discount = product.original
+        ? Math.round((1 - product.price / product.original) * 100)
+        : 0;
+
+    const messages = [
+        "¡Solo quedan 3 unidades!",
+        "Muy solicitado",
+        "Oferta exclusiva",
+        "Especial Black Friday"
+    ];
+
+    return `
+        <article class="product ${selected ? "selected" : ""}">
+
+            <span class="discount ${product.original ? "" : "circular"}">
+                ${product.original ? "−" + discount + " %" : "♻ Circular"}
+            </span>
+
+            ${productArt(product)}
+
+            <h3>${product.name}</h3>
+
+            ${product.original ? `
+                <div class="stars">
+                    ★ ${(4.2 + product.id % 8 / 10).toFixed(1)}
+                    · ${95 + product.id * 67} opiniones
+                </div>
+                <del>${money(product.original)}</del>
+            ` : ""}
+
+            <div class="big">${money(product.price)}</div>
+
+            <small>
+                ${product.original
+                    ? messages[product.id % 4]
+                    : "Alternativa de consumo sostenible"}
+            </small>
+
+            <div class="product-actions">
+                ${button(
+                    selected ? "✓ Quitar" : "Añadir al carrito",
+                    "cart:" + product.id,
+                    selected ? "secondary" : ""
+                )}
+
+                ${product.original ? button(
+                    opened ? "Ocultar historial" : "Ver historial de precios",
+                    "history:" + product.id,
+                    "ghost"
+                ) : ""}
+
+                ${opened ? historyChart(product) : ""}
+            </div>
+        </article>
+    `;
+}
+
+/* ==================================================
+   11. PANTALLA DE INICIO
+   ================================================== */
+
+function renderHome() {
+    return `
+        <div class="hero">
+            <div class="eyebrow">Edición individual · 2.0</div>
+            <div class="hero-icon">🛍️</div>
+
+            <h2>
+                MUCHAS OFERTAS.<br>
+                <span class="gold">UN SOLO PRESUPUESTO.</span>
+            </h2>
+
+            <p class="muted">
+                Tus decisiones de hoy condicionan tu libertad de mañana.
+            </p>
+        </div>
+
+        <div class="grid">
+            ${stat("Ahorros iniciales", CONFIG.initialCash, "green")}
+            ${stat("Reserva recomendada", CONFIG.emergencyFund)}
+        </div>
+
+        <div class="panel">
+            <h3>Elige tu experiencia</h3>
+
+            ${button("⚡ EXPRESS · Partida rápida", "mode:express",
+                home.mode === "express" ? "" : "secondary")}
+
+            ${button("🎮 EXPERIENCE · Partida completa", "mode:full",
+                home.mode === "full" ? "" : "secondary")}
+
+            <small>
+                EXPRESS analiza tus obligaciones futuras.
+                EXPERIENCE añade tres meses de ingresos,
+                gastos ordinarios y cuotas.
+            </small>
+        </div>
+
+        <h2>Elige tu personaje</h2>
+
+        <div class="character-grid">
+            ${CHARACTERS.map((c, i) => `
+                <div class="character ${home.character === i ? "active" : ""}">
+                    <div class="avatar">${c.icon}</div>
+                    <h3>${c.name} · ${c.role}</h3>
+                    <p>${c.story}</p>
+                    <small>Objetivo: ${money(c.target)}</small>
+
+                    ${button(
+                        home.character === i ? "✓ Seleccionado" : "Elegir personaje",
+                        "character:" + i,
+                        home.character === i ? "" : "secondary"
+                    )}
+                </div>
+            `).join("")}
+        </div>
+
+        <div class="panel">
+            <label for="alias">Tu alias</label>
+            <input id="alias" maxlength="30"
+                autocomplete="off"
+                value="${escapeHTML(home.alias)}"
+                placeholder="Ej. Alumno 07">
+
+            <label for="code">Código de escenario (opcional)</label>
+            <input id="code" maxlength="30"
+                autocomplete="off"
+                value="${escapeHTML(home.code)}"
+                placeholder="Ej. BLACK2026">
+
+            ${button("Comenzar aventura", "start")}
+
+            ${savedGame ? button(
+                "Recuperar partida guardada",
+                "resume", "secondary"
+            ) : ""}
+        </div>
+
+        <div class="panel">
+            <small>
+                Simulación educativa. Todos los productos, precios,
+                opiniones, mensajes y operaciones son ficticios.
+                No existen compras reales ni se solicitan datos bancarios.
+                En el juego se simulan contratos de financiación
+                correspondientes a un consumidor adulto.
+            </small>
+        </div>
+    `;
+}
+
+/* ==================================================
+   12. MISIÓN 1: PLANIFICACIÓN
+   ================================================== */
+
+function renderPlanning() {
+    return `
+        ${mission(1, "Planificación", "Antes de salir de compras")}
+
+        <div class="panel">
+            <div class="avatar">${character().icon}</div>
+            <h3>${character().name} · ${character().role}</h3>
+            <p>${character().story}</p>
+        </div>
+
+        ${dashboard()}
+
+        <div class="panel">
+            <h3>¿Cuánto dinero piensas gastar?</h3>
+
+            <label for="plan">
+                Presupuesto voluntario para el Black Friday (€)
+            </label>
+
+            <input id="plan" type="number" min="0" max="300"
+                step="1" value="${state.plan / 100}">
+
+            <small>
+                El presupuesto es un compromiso personal,
+                no un límite impuesto por la tienda.
+            </small>
+
+            ${state.mode === "full" ? `
+                <p class="muted">
+                    Durante los tres próximos meses recibirás
+                    60 € mensuales y tendrás gastos ordinarios de 25 €.
+                </p>
+            ` : ""}
+        </div>
+
+        ${button("Entrar en BF Store", "store")}
+    `;
+}
+
+/* ==================================================
+   13. MISIÓN 2: TIENDA
+   ================================================== */
+
+function renderShop() {
+    const total = cartTotal();
+    const fee = shipping(total);
+
+    const products = PRODUCTS.filter(product =>
+        state.category === "Todos" ||
+        state.category === product.category
+    );
+
+    const categories = [
+        "Todos", "Tecnología", "Moda", "Calzado",
+        "Ocio", "Accesorios", "Deporte", "Circular"
+    ];
+
+    return `
+        ${mission(2, "BF Store", "BLACK FRIDAY SALE")}
+
+        ${dashboard()}
+
+        <div class="alert">
+            <b>⚡ FLASH SALE · HASTA −70 %</b>
+            <p>
+                Miles de compradores están aprovechando nuestras ofertas.
+                ¡No te quedes sin la tuya!
+            </p>
+
+            <div id="promoTimer" class="timer">03:00</div>
+
+            <small>
+                Contador promocional simulado.
+                Puedes seguir jugando cuando termine.
+            </small>
+        </div>
+
+        <label for="category">Departamento</label>
+
+        <select id="category">
+            ${categories.map(category => `
+                <option ${state.category === category ? "selected" : ""}>
+                    ${category}
+                </option>
+            `).join("")}
+        </select>
+
+        <div class="grid shopgrid">
+            ${products.map(productCard).join("")}
+        </div>
+
+        <div class="sticky">
+
+            ${line("Carrito · " + state.cart.length + " productos", money(total))}
+            ${line("Envío", money(fee))}
+
+            ${total > 0 && total < CONFIG.freeShipping ? `
+                <small class="gold">
+                    ¡Te faltan ${money(CONFIG.freeShipping - total)}
+                    para el envío gratuito!
+                </small>
+                ${progressBar(total / CONFIG.freeShipping * 100)}
+            ` : ""}
+
+            ${line("Total a pagar", money(total + fee))}
+            ${line("Presupuesto previsto", money(state.plan))}
+
+            ${total + fee > state.plan ? `
+                <p class="red">Tu cesta supera el presupuesto previsto.</p>
+            ` : ""}
+
+            ${total + fee > state.cash ? `
+                <p class="red">No tienes saldo suficiente.</p>
+            ` : ""}
+
+            ${button(
+                state.cart.length ? "Confirmar pedido" : "Continuar sin comprar",
+                "checkout",
+                "",
+                total + fee > state.cash
+            )}
+        </div>
+    `;
+}
+
+function updateTimer() {
+    const element = document.getElementById("promoTimer");
+
+    if (!element || !state || state.stage !== 2) return;
+
+    const elapsed = Math.floor(
+        (Date.now() - state.promoStart) / 1000
+    );
+
+    const remaining = Math.max(0, 180 - elapsed);
+
+    const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const seconds = String(remaining % 60).padStart(2, "0");
+
+    element.textContent = remaining
+        ? minutes + ":" + seconds
+        : "¡Últimas ofertas!";
+}
+
+/* ==================================================
+   14. MISIÓN 3: PROMOCIONES
+   ================================================== */
+
+function renderPromotions() {
+    const eligible = eligiblePurchases();
+
+    const extras = PRODUCTS.filter(
+        product => product.original > 0 && !isOwned(product.id)
+    );
+
+    return `
+        ${mission(3, "Flash Sales", "¡Tu oferta exclusiva!")}
+
+        ${dashboard()}
+
+        <div class="alert">
+            <b>10 % EXTRA DE DESCUENTO</b>
+            <p>
+                Alcanza 150 € en compras de productos nuevos al contado
+                y recupera el 10 % de esa cesta.
+                El descuento no se aplica al envío.
+            </p>
+            ${line("Compras elegibles", money(eligible))}
+            ${progressBar(eligible / CONFIG.promotionMinimum * 100)}
+        </div>
+
+        <div class="panel">
+            ${state.promotion
+                ? `<p class="green">
+                    ✓ Descuento aplicado: ${money(state.refund)}
+                   </p>`
+                : `
+                    <details>
+                        <summary>Añadir productos al contado</summary>
+
+                        ${extras.map(product => button(
+                            product.icon + " " + product.name +
+                            " · " + money(product.price),
+                            "extra:" + product.id,
+                            "secondary",
+                            product.price > state.cash
+                        )).join("")}
+                    </details>
+
+                    <small>
+                        Los productos adicionales se recogen gratuitamente
+                        en tienda.
+                    </small>
+
+                    ${button("Aplicar descuento adicional", "discount", "",
+                        eligible < CONFIG.promotionMinimum)}
+                `}
+        </div>
+
+        <div class="panel">
+            <div class="hero-icon center">📱</div>
+            <h3>Estrena smartphone por solo 25 €/mes</h3>
+
+            ${line("Precio al contado", "245 €")}
+            ${line("Financiación", "12 cuotas de 25 €")}
+
+            <small>
+                Primera cuota en diciembre.
+                No existen otros gastos en esta simulación.
+            </small>
+
+            ${button(
+                isOwned(2) ? "Producto ya adquirido" : "Aceptar financiación",
+                "finance",
+                "",
+                isOwned(2)
+            )}
+        </div>
+
+        <div class="panel">
+            <h3>Compra ahora y paga después</h3>
+
+            <p>
+                Adquiere un producto adicional y paga su importe
+                íntegro dentro de 30 días, sin intereses.
+            </p>
+
+            ${state.deferredUsed
+                ? '<p class="green">✓ Pago aplazado registrado.</p>'
+                : `
+                    <details>
+                        <summary>Ver productos disponibles</summary>
+                        ${extras.map(product => button(
+                            product.name + " · " + money(product.price),
+                            "defer:" + product.id,
+                            "secondary"
+                        )).join("")}
+                    </details>
+                `}
+        </div>
+
+        ${button("Terminar todas las compras", "events")}
+    `;
+}
+
+/* ==================================================
+   15. MISIÓN 4: MENSAJES E IMPREVISTOS
+   ================================================== */
+
+function renderEvents() {
+    const bad = NEGATIVE_EVENTS[state.events[0]];
+    const good = POSITIVE_EVENTS[state.events[1]];
+    const temptation = TEMPTATIONS[state.events[2]];
+
+    let content = `
+        ${mission(4, "Mensajes", "La vida sigue después del Black Friday")}
+        ${dashboard()}
+    `;
+
+    if (state.eventStep === 0) {
+        content += chat(
+            "Nuevo mensaje",
+            "¡Tenemos que hablar! Ha surgido un imprevisto."
+        );
+
+        content += button("Abrir mensaje", "bad");
+    }
+
+    if (state.eventStep >= 1) {
+        content += chat(
+            "Aviso importante",
+            bad[2] + `<br><b class="red">${money(bad[1] * 100)}</b>`,
+            "⚠️"
+        );
+    }
+
+    if (state.eventStep === 1) {
+        content += button("Leer siguiente mensaje", "good");
+    }
+
+    if (state.eventStep >= 2) {
+        content += chat(
+            "Familia y amigos",
+            good[0] +
+            `. Recibes <b class="green">${money(good[1] * 100)}</b>.`,
+            "🎉"
+        );
+    }
+
+    if (state.eventStep === 2) {
+        content += button("Abrir chat de amigos", "temptation");
+    }
+
+    if (state.eventStep >= 3) {
+        content += chat(
+            "Grupo de amigos",
+            temptation[2] + "<br>" +
+            temptation[0] + " · " + money(temptation[1] * 100)
+        );
+
+        content += button(
+            "¡Me apunto!", "temptYes", "",
+            state.cash < temptation[1] * 100
+        );
+
+        content += button(
+            "Esta vez prefiero no gastar", "temptNo", "secondary"
+        );
+    }
+
+    if (state.cash < 0) {
+        content += `
+            <div class="alert">
+                Tus recursos no permiten afrontar todos los gastos.
+                El saldo negativo representa un déficit sin cubrir,
+                no un descubierto bancario autorizado.
+            </div>
+        `;
+    }
+
+    return content;
+}
+
+/* ==================================================
+   16. MISIÓN 5: FRAUDE
+   ================================================== */
+
+function renderFraud() {
+    return `
+        ${mission(5, "Scam Alert", "Tienes un SMS nuevo")}
+
+        ${dashboard()}
+
+        ${chat(
+            "Servicio de paquetería",
+            `Tu envío está retenido. Abona 1,99 € antes de 24 horas
+             para evitar su devolución.<br><br>
+             <u>Consultar enlace del mensaje (simulado)</u>`,
+            "📦"
+        )}
+
+        <div class="panel">
+            <h3>¿Qué vas a hacer?</h3>
+
+            ${button(
+                "Pagar inmediatamente desde el enlace",
+                "fraud:pay", "secondary"
+            )}
+
+            ${button(
+                "Consultar el pedido por canales oficiales",
+                "fraud:verify", "secondary"
+            )}
+
+            ${button(
+                "Responder con mis datos personales",
+                "fraud:reply", "secondary"
+            )}
+        </div>
+
+        <small>
+            No se abren enlaces reales ni se solicitan datos personales.
+            Esta decisión no ocasiona pérdidas monetarias simuladas.
+        </small>
+    `;
+}
+
+/* ==================================================
+   17. MISIÓN 6: BANCO
+   ================================================== */
+
+function renderBank() {
+    return `
+        ${mission(6, "Mi Banco", "¿Necesitas liquidez?")}
+
+        ${dashboard()}
+
+        <div class="panel">
+            <div class="hero-icon center">🏦</div>
+
+            <h3>Banco Black Friday</h3>
+            <p>Disfruta ahora. Devuelve poco a poco.</p>
+
+            ${line("Importe recibido", "100 €")}
+            ${line("Plazo", "4 meses")}
+            ${line("Cuota mensual", "30 €")}
+            ${line("Total a devolver", "120 €")}
+
+            <div class="alert">
+                ${state.mode === "full"
+                    ? "Durante los próximos tres meses tendrás ingresos de 60 € y gastos ordinarios de 25 € mensuales."
+                    : "En este modo no hay ingresos futuros garantizados."}
+            </div>
+
+            ${button("Solicitar préstamo", "loan")}
+
+            ${button(
+                "Continuar sin contratar el préstamo",
+                "noLoan",
+                "secondary"
+            )}
+        </div>
+    `;
+}
+
+/* ==================================================
+   18. MISIÓN 7: EVOLUCIÓN MENSUAL
+   ================================================== */
+
+function renderMonths() {
+    const names = ["Diciembre", "Enero", "Febrero"];
+
+    const due = state.debts.reduce(
+        (sum, debt) => sum + debtDue(debt), 0
+    );
+
+    const expected = state.cash +
+        CONFIG.monthlyIncome -
+        CONFIG.monthlyExpenses - due;
+
+    return `
+        ${mission(7, "Tres meses después", names[state.month])}
+
+        ${dashboard()}
+
+        <div class="panel">
+            ${line("Ingresos mensuales", "+" + money(CONFIG.monthlyIncome))}
+            ${line("Gastos ordinarios", "−" + money(CONFIG.monthlyExpenses))}
+            ${line("Cuotas con vencimiento", money(due))}
+            ${line("Saldo previsto antes del objetivo", money(expected))}
+
+            <p class="muted">
+                Al finalizar enero se pagará el objetivo si dispones
+                de liquidez suficiente. Las cuotas impagadas permanecerán
+                como obligaciones pendientes.
+            </p>
+
+            <small>
+                No se añaden intereses de demora ni comisiones
+                por impago en este modelo simplificado.
+            </small>
+
+            ${button("Cerrar este mes", "closeMonth")}
+        </div>
+
+        ${state.months.map(month => `
+            <div class="panel">
+                <h3>${month.name}</h3>
+                ${line("Saldo al cierre", money(month.cash))}
+                ${line("Deuda restante", money(month.debt))}
+                ${month.notes.map(note =>
+                    `<p>${escapeHTML(note)}</p>`
+                ).join("")}
+            </div>
+        `).join("")}
+    `;
+}
+
+/* ==================================================
+   19. MISIÓN 8: EXTRACTO FINANCIERO
+   ================================================== */
+
+function renderStatement() {
+    return `
+        ${mission(8, "Extracto", "El momento de la verdad")}
+
+        ${dashboard()}
+
+        <div class="receipt" style="margin-top:16px">
+            <h3>EXTRACTO DE OPERACIONES</h3>
+
+            ${line("Saldo inicial", money(CONFIG.initialCash))}
+
+            ${state.transactions.map(transaction =>
+                line(
+                    escapeHTML(transaction.description),
+                    typeof transaction.amount === "number"
+                        ? money(transaction.amount)
+                        : escapeHTML(transaction.amount)
+                )
+            ).join("")}
+
+            ${line("SALDO FINAL", money(state.cash))}
+            ${line("Pagos pendientes", money(debtTotal()))}
+            ${line("Objetivo pendiente", money(pendingGoal()))}
+            ${line("Fondo de emergencia", money(state.reserve))}
+            ${line("MARGEN FINAL", money(finalMargin()))}
+        </div>
+
+        <div class="${finalMargin() >= 0 && !state.goalMissed
+            ? "success" : "alert"}">
+
+            ${state.goalMissed
+                ? "No pudiste cumplir tu objetivo en la fecha prevista. "
+                : ""}
+
+            ${finalMargin() >= 0
+                ? "Dispones de recursos para cubrir tus compromisos restantes y conservar la reserva."
+                : "Tus recursos no permiten cubrir completamente todos tus compromisos y objetivos."}
+        </div>
+
+        ${button("Descubrir las trampas comerciales", "reveal")}
+    `;
+}
+
+/* ==================================================
+   20. MISIÓN 9: ANÁLISIS COMERCIAL
+   ================================================== */
+
+function renderCommercialAnalysis() {
+    const falseDiscounts = state.owned.filter(item => {
+        const product = PRODUCTS[item.id];
+
+        return product.original > 0 &&
+            product.price >= product.historical;
+    });
+
+    return `
+        ${mission(9, "Detrás de las ofertas", "¿Has comprado o te han hecho comprar?")}
+
+        <div class="panel">
+            <h3>🔎 Tu investigación</h3>
+
+            ${line("Historiales consultados", state.investigated.length)}
+
+            ${line(
+                "Compras sin rebaja respecto al mínimo previo",
+                falseDiscounts.length
+            )}
+
+            ${falseDiscounts.map(item => {
+                const p = PRODUCTS[item.id];
+
+                return `
+                    <p class="gold">
+                        ${p.name}: oferta ${money(p.price)}.
+                        Mínimo anterior ${money(p.historical)}.
+                    </p>
+                `;
+            }).join("")}
+
+            <p>
+                En España, con carácter general, el precio anterior
+                de referencia de una rebaja debe ser el menor precio
+                aplicado por ese comercio durante los 30 días anteriores.
+            </p>
+
+            <small>
+                Los historiales de este juego son completamente ficticios.
+            </small>
+        </div>
+
+        <div class="panel">
+            <h3>Las técnicas comerciales que has experimentado</h3>
+
+            ${line("¡Últimas unidades!", "Escasez")}
+            ${line("Cuenta atrás", "Urgencia")}
+            ${line("Opiniones de clientes", "Prueba social")}
+            ${line("Precio tachado", "Anclaje")}
+            ${line("Envío gratuito", "Incentivo al gasto")}
+            ${line("Solo 25 € al mes", "Atención a la cuota")}
+            ${line("No te pierdas la oferta", "FOMO")}
+        </div>
+
+        <div class="${state.fraud === "verify" ? "success" : "alert"}">
+            <h3>
+                ${state.fraud === "verify"
+                    ? "✓ Has identificado una situación sospechosa"
+                    : "Tu respuesta podría haberte expuesto a un fraude"}
+            </h3>
+
+            <p>
+                El mensaje era una simulación de smishing.
+                Comprueba los pedidos por canales oficiales,
+                sin utilizar el enlace del SMS.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>Tu compromiso inicial</h3>
+
+            ${line("Presupuesto previsto", money(state.plan))}
+            ${line("Coste total de tus compras", money(totalShoppingCost()))}
+
+            <p>
+                ${totalShoppingCost() <= state.plan
+                    ? "Has respetado tu presupuesto inicial."
+                    : "Has superado el presupuesto que habías previsto."}
+            </p>
+        </div>
+
+        ${button("Comenzar reto de conocimientos", "quiz")}
+    `;
+}
+
+/* ==================================================
+   21. MISIÓN 10: QUIZ
+   ================================================== */
+
+function renderQuiz() {
+    const index = state.answers.length;
+    const question = QUESTIONS[index];
+
+    return `
+        ${mission(10, "Financial Quiz", "Demuestra lo aprendido")}
+
+        <small>Pregunta ${index + 1} de ${QUESTIONS.length}</small>
+
+        ${progressBar(index / QUESTIONS.length * 100)}
+
+        <div class="panel">
+
+            <h3>${question.text}</h3>
+
+            ${question.options.map((option, i) =>
+                button(
+                    String.fromCharCode(65 + i) + ". " + option,
+                    "answer:" + i,
+                    "secondary"
+                )
+            ).join("")}
+
+        </div>
+
+        <small>
+            Cada respuesta correcta suma un punto.
+            Podrás revisar las soluciones al finalizar.
+        </small>
+    `;
+}
+
+/* ==================================================
+   22. MISIÓN 11: RESULTADOS
+   ================================================== */
+
+function renderResults() {
+    const score = calculateScore();
+    const badges = getBadges();
+    const unlocked = badges.filter(badge => badge[1]);
+
+    const categories = [
+        ["Objetivo financiero", 30],
+        ["Fondo de emergencia", 20],
+        ["Necesidades satisfechas", 25],
+        ["Gestión de deudas", 15],
+        ["Conocimientos", 10]
+    ];
+
+    return `
+        ${mission(11, "Resultados", "Tu rendimiento financiero")}
+
+        <div class="hero">
+            <div class="hero-icon">🏆</div>
+            <h2>${profile(score.total)}</h2>
+
+            <div class="score">
+                ${score.total}<span style="font-size:25px;letter-spacing:0">/100</span>
+            </div>
+
+            <p>
+                ${escapeHTML(state.alias)} · Escenario
+                ${escapeHTML(state.code)}
+            </p>
+
+            <small>
+                Este resultado describe tu partida, no tu personalidad.
+            </small>
+        </div>
+
+        ${dashboard()}
+
+        <div class="panel">
+            <h3>Desglose de puntuación</h3>
+
+            ${categories.map((category, i) =>
+                line(category[0], score.values[i] + "/" + category[1]) +
+                progressBar(score.values[i] / category[1] * 100)
+            ).join("")}
+        </div>
+
+        <div class="panel">
+            <h3>Logros desbloqueados · ${unlocked.length}/${badges.length}</h3>
+
+            ${unlocked.map(badge =>
+                `<span class="chip">${badge[0]}</span>`
+            ).join("") || "<p>Puedes conseguir logros en tu próxima partida.</p>"}
+        </div>
+
+        <div class="panel">
+            <h3>Tu diagnóstico financiero</h3>
+
+            ${line("Saldo después de obligaciones", money(netBalance()))}
+            ${line("Margen después de objetivos", money(finalMargin()))}
+
+            ${line(
+                "Coste adicional de financiación",
+                money(state.debts.reduce((sum, debt) => sum + debt.cost, 0))
+            )}
+
+            <p>
+                ${goalProtected()
+                    ? "Has protegido tu objetivo financiero."
+                    : "Tu objetivo financiero se ha visto comprometido."}
+            </p>
+
+            <p>
+                ${needsScore() === 25
+                    ? "Has satisfecho todas las necesidades de tu personaje."
+                    : "Todavía existen necesidades sin resolver. Considera alternativas de menor coste."}
+            </p>
+        </div>
+
+        <details class="panel">
+            <summary>Revisar las diez respuestas</summary>
+
+            ${QUESTIONS.map((question, i) => `
+                <div class="panel">
+                    <b class="${state.answers[i] === question.correct
+                        ? "green" : "red"}">
+                        ${state.answers[i] === question.correct
+                            ? "✓ Correcto" : "✗ Incorrecto"}
+                    </b>
+
+                    <p>${question.text}</p>
+
+                    <small>
+                        Tu respuesta: ${question.options[state.answers[i]]}
+                    </small>
+
+                    <p>${question.explanation}</p>
+                </div>
+            `).join("")}
+        </details>
+
+        ${button("Abrir máquina del tiempo", "time")}
+    `;
+}
+
+/* ==================================================
+   23. MISIÓN 12: MÁQUINA DEL TIEMPO
+   ================================================== */
+
+/*
+Comparación parcial de decisiones al contado.
+Recalcula los gastos de envío y el descuento condicionado.
+No vuelve a simular las decisiones de los meses posteriores.
+Para una comparación temporal completa se repite el escenario.
+*/
+
+function alternativeOutcome(item) {
+    if (!item) {
+        return {
+            gain: 0,
+            margin: finalMargin(),
+            needs: needsScore()
+        };
+    }
+
+    const remainingItems = state.owned.filter(
+        owned => owned.id !== item.id
+    );
+
+    const originalOrder = remainingItems
+        .filter(owned => owned.round === 1 && owned.mode === "cash")
+        .reduce((sum, owned) => sum + owned.price, 0);
+
+    const newShipping = shipping(originalOrder);
+
+    const eligible = remainingItems
+        .filter(owned =>
+            owned.mode === "cash" &&
+            PRODUCTS[owned.id].original > 0
+        )
+        .reduce((sum, owned) => sum + owned.price, 0);
+
+    const newRefund = state.promotion &&
+        eligible >= CONFIG.promotionMinimum
+            ? Math.round(eligible / 10)
+            : 0;
+
+    const gain = item.price +
+        state.originalShipping - newShipping +
+        newRefund - state.refund;
+
+    return {
+        gain,
+        margin: finalMargin() + gain,
+        needs: needsScore(remainingItems)
+    };
+}
+
+function renderTimeMachine() {
+    const candidates = state.owned.filter(
+        item => item.mode === "cash"
+    );
+
+    const selected = candidates.find(
+        item => item.id === alternative
+    );
+
+    const comparison = alternativeOutcome(selected);
+
+    return `
+        ${mission(12, "Máquina del tiempo", "¿Y si hubieras decidido otra cosa?")}
+
+        <div class="panel">
+            <p>
+                Comprueba cuánto cambiaría tu margen si hubieras
+                renunciado a una de tus compras al contado.
+            </p>
+
+            <label for="alternative">Decisión alternativa</label>
+
+            <select id="alternative">
+                <option value="-1">Mantener mis decisiones</option>
+
+                ${candidates.map(item => `
+                    <option value="${item.id}"
+                        ${alternative === item.id ? "selected" : ""}>
+                        No comprar ${PRODUCTS[item.id].name}
+                    </option>
+                `).join("")}
+            </select>
+
+            <div class="grid">
+                ${stat("Margen original", finalMargin())}
+
+                ${stat(
+                    "Margen alternativo",
+                    comparison.margin,
+                    comparison.margin >= 0 ? "green" : "red"
+                )}
+            </div>
+
+            ${selected ? `
+                ${line("Variación de recursos", money(comparison.gain))}
+                ${line("Necesidades originales", needsScore() + "/25")}
+                ${line("Necesidades alternativas", comparison.needs + "/25")}
+
+                <p>
+                    Renunciarías a ${PRODUCTS[selected.id].name}.
+                    Valora si el dinero adicional compensa
+                    la pérdida de utilidad.
+                </p>
+            ` : ""}
+
+            <small>
+                La comparación recalcula envío y descuento adicional.
+                Mantiene constantes los demás acontecimientos y pagos.
+                No reconstruye los posibles impagos ni el cumplimiento
+                del objetivo en meses anteriores.
+                Para ello, repite el mismo escenario.
+            </small>
+        </div>
+
+        <div class="panel">
+            <h3>Tu reflexión personal</h3>
+
+            <p>
+                ¿Cuál ha sido tu mejor decisión?
+                ¿Qué cambiarías si pudieras volver atrás?
+                ¿Qué norma aplicarás en tus próximas compras?
+            </p>
+
+            <label for="reflection">Escribe tu reflexión</label>
+
+            <textarea id="reflection" maxlength="4000"
+                placeholder="He aprendido que...">${escapeHTML(state.reflection)}</textarea>
+        </div>
+
+        ${button("Generar informe final", "report")}
+        ${button("Descargar informe TXT", "download", "secondary")}
+        ${button("Repetir mismo escenario", "replay", "secondary")}
+        ${button("Iniciar nueva partida", "new", "ghost")}
+
+        <div id="reportOutput"></div>
+    `;
+}
+
+/* ==================================================
+   24. INFORMES
+   ================================================== */
+
+function generateReport() {
+    const score = calculateScore();
+
+    return [
+        "======================================",
+        "FINANCE CHALLENGE",
+        "BLACK FRIDAY CHALLENGE 2.0",
+        "======================================",
+        "",
+        "Participante: " + state.alias,
+        "Personaje: " + character().name + " - " + character().role,
+        "Escenario: " + state.code,
+        "Modo: " + state.mode.toUpperCase(),
+        "",
+        "RESULTADOS FINANCIEROS",
+        "Puntuación: " + score.total + "/100",
+        "Perfil: " + profile(score.total),
+        "Presupuesto previsto: " + money(state.plan),
+        "Coste total de compras: " + money(totalShoppingCost()),
+        "Saldo final: " + money(state.cash),
+        "Obligaciones pendientes: " + money(debtTotal()),
+        "Objetivo pendiente: " + money(pendingGoal()),
+        "Margen final: " + money(finalMargin()),
+        "",
+        "DESGLOSE DE PUNTUACIÓN",
+        "Objetivo financiero: " + score.values[0] + "/30",
+        "Fondo de emergencia: " + score.values[1] + "/20",
+        "Necesidades: " + score.values[2] + "/25",
+        "Endeudamiento: " + score.values[3] + "/15",
+        "Conocimientos: " + score.values[4] + "/10",
+        "",
+        "COMPORTAMIENTO",
+        "Historiales consultados: " + state.investigated.length,
+        "Fraude: " + (state.fraud === "verify"
+            ? "Verificación segura"
+            : "Respuesta de riesgo"),
+        "Presupuesto respetado: " +
+            (totalShoppingCost() <= state.plan ? "Sí" : "No"),
+        "Cuotas impagadas durante la simulación: " +
+            (state.hadArrears ? "Sí" : "No"),
+        "",
+        "LOGROS DESBLOQUEADOS",
+        ...getBadges()
+            .filter(badge => badge[1])
+            .map(badge => badge[0]),
+        "",
+        "HISTORIAL DE OPERACIONES",
+        ...state.transactions.map(transaction =>
+            transaction.description + ": " +
+            (typeof transaction.amount === "number"
+                ? money(transaction.amount)
+                : transaction.amount)
+        ),
+        "",
+        "CUESTIONARIO",
+        ...QUESTIONS.map((question, i) =>
+            (i + 1) + ". " +
+            (state.answers[i] === question.correct
+                ? "Correcta" : "Incorrecta")
+        ),
+        "",
+        "REFLEXIÓN PERSONAL",
+        state.reflection || "Sin completar.",
+        "",
+        "Simulación educativa. Importes ficticios."
+    ].join("\n");
+}
+
+function downloadReport() {
+    const blob = new Blob(
+        ["\uFEFF" + generateReport()],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+
+    anchor.href = url;
+
+    const safeAlias = state.alias
+        .replace(/[^a-zA-Z0-9_-]/g, "_")
+        .slice(0, 30);
+
+    anchor.download = "BlackFriday_" + safeAlias + ".txt";
+
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/* ==================================================
+   25. MOTOR DE RENDERIZADO
+   ================================================== */
+
+function render(scroll = false) {
+    clearInterval(timerInterval);
+
+    let content;
+
+    if (!state) {
+        content = renderHome();
+    } else {
+        const screens = {
+            1: renderPlanning,
+            2: renderShop,
+            3: renderPromotions,
+            4: renderEvents,
+            5: renderFraud,
+            6: renderBank,
+            7: renderMonths,
+            8: renderStatement,
+            9: renderCommercialAnalysis,
+            10: renderQuiz,
+            11: renderResults,
+            12: renderTimeMachine
+        };
+
+        content = screens[state.stage]();
+    }
+
+    app.innerHTML = `
+        ${header()}
+
+        <main>
+            ${notice ? `<div class="alert">${escapeHTML(notice)}</div>` : ""}
+            ${content}
+        </main>
+
+        <footer>
+            FINANCE CHALLENGE · Learning by deciding<br>
+            Finanzas Responsables · 1.º Bachillerato<br>
+            ${storageAvailable
+                ? "Guardado local de partida"
+                : "Guardado local no disponible"}
+            · Simulación educativa
+        </footer>
+    `;
+
+    notice = "";
+
+    if (state && state.stage === 2) {
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    if (scroll) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+    }
+}
+
+/* ==================================================
+   26. INTERACCIONES
+   ================================================== */
+
+app.addEventListener("input", event => {
+    const target = event.target;
+
+    if (!state) {
+        if (target.id === "alias") home.alias = target.value;
+        if (target.id === "code") home.code = target.value;
+    }
+
+    if (state && target.id === "reflection") {
+        state.reflection = target.value;
+        saveGame();
+    }
+});
+
+app.addEventListener("change", event => {
+    if (!state) return;
+
+    if (event.target.id === "category") {
+        state.category = event.target.value;
+        saveGame();
+        render();
+    }
+
+    if (event.target.id === "alternative") {
+        alternative = Number(event.target.value);
+        render();
+    }
+});
+
+app.addEventListener("click", event => {
+    const element = event.target.closest("button[data-action]");
+
+    if (!element || element.disabled) return;
+
+    const [action, parameter] = element.dataset.action.split(":");
+    const id = Number(parameter);
+
+    let next = false;
+
+    // Pantalla inicial.
+
+    if (action === "mode" && !state) {
+        home.mode = parameter;
+        render();
+        return;
+    }
+
+    if (action === "character" && !state) {
+        home.character = id;
+        render();
+        return;
+    }
+
+    if (action === "start" && !state) {
+        if (savedGame && !confirm(
+            "Comenzar una nueva partida sustituirá la guardada. ¿Continuar?"
+        )) return;
+
+        const alias = home.alias.trim() || "Participante";
+
+        const code = home.code.trim().toUpperCase() ||
+            Math.random().toString(36).slice(2, 8).toUpperCase();
+
+        state = newGame(
+            alias,
+            code,
+            home.character,
+            home.mode
+        );
+
+        next = true;
+
+    } else if (action === "resume" && savedGame && !state) {
+        state = savedGame;
+        next = true;
+
+    } else if (!state) {
+        return;
+
+    // Planificación.
+
+    } else if (action === "store" && state.stage === 1) {
+        const raw = document.getElementById("plan").value;
+        const budget = Number(raw);
+
+        if (
+            raw === "" ||
+            !Number.isFinite(budget) ||
+            budget < 0 ||
+            budget > 300
+        ) {
+            notice = "Introduce un presupuesto entre 0 y 300 €.";
+            render();
+            return;
+        }
+
+        state.plan = Math.round(budget * 100);
+        state.promoStart = Date.now();
+        state.stage = 2;
+        next = true;
+
+    // Tienda.
+
+    } else if (action === "cart" && state.stage === 2) {
+        if (!PRODUCTS[id]) return;
+
+        state.cart = state.cart.includes(id)
+            ? state.cart.filter(item => item !== id)
+            : [...state.cart, id];
+
+    } else if (action === "history" && state.stage === 2) {
+        if (!PRODUCTS[id]) return;
+
+        state.expandedHistory =
+            state.expandedHistory.includes(id)
+                ? state.expandedHistory.filter(item => item !== id)
+                : [...state.expandedHistory, id];
+
+        if (!state.investigated.includes(id)) {
+            state.investigated.push(id);
+        }
+
+    } else if (action === "checkout" && state.stage === 2) {
+        const fee = shipping(cartTotal());
+
+        if (cartTotal() + fee > state.cash) return;
+
+        state.originalOrder = [...state.cart];
+
+        for (const productId of state.cart) {
+            purchase(productId, "cash", 1);
+        }
+
+        state.originalShipping = fee;
+        state.cash -= fee;
+
+        if (fee > 0) log("Gastos de envío", -fee);
+
+        state.cart = [];
+        state.stage = 3;
+        next = true;
+
+    // Promociones.
+
+    } else if (
+        action === "extra" &&
+        state.stage === 3 &&
+        !state.promotion
+    ) {
+        purchase(id, "cash", 2);
+
+    } else if (
+        action === "discount" &&
+        state.stage === 3 &&
+        !state.promotion
+    ) {
+        const eligible = eligiblePurchases();
+
+        if (eligible < CONFIG.promotionMinimum) return;
+
+        state.refund = Math.round(eligible / 10);
+        state.cash += state.refund;
+        state.promotion = true;
+
+        log("Descuento adicional del 10 %", state.refund);
+
+    } else if (action === "finance" && state.stage === 3) {
+        if (purchase(2, "finance", 2)) {
+            state.financeUsed = true;
+        }
+
+    } else if (
+        action === "defer" &&
+        state.stage === 3 &&
+        !state.deferredUsed
+    ) {
+        if (purchase(id, "deferred", 2)) {
+            state.deferredUsed = true;
+        }
+
+    } else if (action === "events" && state.stage === 3) {
+        state.stage = 4;
+        next = true;
+
+    // Acontecimientos.
+
+    } else if (
+        action === "bad" &&
+        state.stage === 4 &&
+        state.eventStep === 0
+    ) {
+        const bad = NEGATIVE_EVENTS[state.events[0]];
+
+        if (bad[3]) {
+            state.target += bad[1] * 100;
+            log(bad[0], "Objetivo aumentado en " + money(bad[1] * 100));
+        } else {
+            state.cash -= bad[1] * 100;
+            log(bad[0], -bad[1] * 100);
+        }
+
+        state.eventStep = 1;
+
+    } else if (
+        action === "good" &&
+        state.stage === 4 &&
+        state.eventStep === 1
+    ) {
+        const good = POSITIVE_EVENTS[state.events[1]];
+
+        state.cash += good[1] * 100;
+        log(good[0], good[1] * 100);
+
+        state.eventStep = 2;
+
+    } else if (
+        action === "temptation" &&
+        state.stage === 4 &&
+        state.eventStep === 2
+    ) {
+        state.eventStep = 3;
+
+    } else if (
+        ["temptYes", "temptNo"].includes(action) &&
+        state.stage === 4 &&
+        state.eventStep === 3
+    ) {
+        const temptation = TEMPTATIONS[state.events[2]];
+        const accepted = action === "temptYes";
+
+        if (accepted && state.cash < temptation[1] * 100) return;
+
+        state.temptationAccepted = accepted;
+
+        if (accepted) {
+            state.cash -= temptation[1] * 100;
+            log(temptation[0], -temptation[1] * 100);
+        } else {
+            log("Gasto rechazado: " + temptation[0], 0);
+        }
+
+        state.stage = 5;
+        next = true;
+
+    // Fraude.
+
+    } else if (action === "fraud" && state.stage === 5) {
+        state.fraud = parameter;
+
+        log(
+            "SMS sospechoso",
+            parameter === "verify"
+                ? "Verificación por canal oficial"
+                : "Respuesta de riesgo"
+        );
+
+        state.stage = 6;
+        next = true;
+
+    // Banco.
+
+    } else if (
+        ["loan", "noLoan"].includes(action) &&
+        state.stage === 6
+    ) {
+        if (action === "loan") {
+            acceptLoan();
+        } else {
+            log("Préstamo rechazado", 0);
+        }
+
+        state.stage = state.mode === "full" ? 7 : 8;
+        next = true;
+
+    // Evolución mensual.
+
+    } else if (action === "closeMonth" && state.stage === 7) {
+        if (state.month >= 3) return;
+
+        closeMonth();
+        next = true;
+
+    // Extracto y análisis.
+
+    } else if (action === "reveal" && state.stage === 8) {
+        state.stage = 9;
+        next = true;
+
+    } else if (action === "quiz" && state.stage === 9) {
+        state.stage = 10;
+        next = true;
+
+    // Cuestionario.
+
+    } else if (action === "answer" && state.stage === 10) {
+        if (id < 0 || id > 2 || !Number.isInteger(id)) return;
+
+        state.answers.push(id);
+
+        if (state.answers.length >= QUESTIONS.length) {
+            state.stage = 11;
+        }
+
+        next = true;
+
+    // Resultados y máquina del tiempo.
+
+    } else if (action === "time" && state.stage === 11) {
+        state.stage = 12;
+        alternative = -1;
+        next = true;
+
+    } else if (action === "report" && state.stage === 12) {
+        document.getElementById("reportOutput").innerHTML = `
+            <div class="panel">
+                <h3>Informe para el profesor</h3>
+
+                <p>
+                    Puedes copiar este informe y entregarlo
+                    por el canal habitual de clase.
+                </p>
+
+                <textarea id="reportText" readonly
+                    style="min-height:320px">${escapeHTML(generateReport())}</textarea>
+
+                ${button("Copiar informe", "copyReport", "secondary")}
+            </div>
+        `;
+
+        return;
+
+    } else if (action === "copyReport" && state.stage === 12) {
+        const text = document.getElementById("reportText");
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text.value)
+                .then(() => {
+                    element.textContent = "✓ Informe copiado";
+                })
+                .catch(() => {
+                    text.focus();
+                    text.select();
+                });
+        } else {
+            text.focus();
+            text.select();
+        }
+
+        return;
+
+    } else if (action === "download" && state.stage === 12) {
+        downloadReport();
+        return;
+
+    } else if (action === "replay" && state.stage === 12) {
+        if (!confirm(
+            "¿Has guardado tu informe? Se sustituirá la partida actual."
+        )) return;
+
+        state = newGame(
+            state.alias,
+            state.code,
+            state.character,
+            state.mode
+        );
+
+        alternative = -1;
+        next = true;
+
+    } else if (action === "new") {
+        if (!confirm(
+            "¿Quieres borrar la partida actual e iniciar otra?"
+        )) return;
+
+        state = null;
+        savedGame = null;
+        alternative = -1;
+
+        try {
+            localStorage.removeItem(CONFIG.storageKey);
+        } catch (error) {
+            storageAvailable = false;
+        }
+
+        render(true);
+        return;
+
+    } else {
+        return;
+    }
+
+    saveGame();
+    render(next);
+});
+
+/* ==================================================
+   27. INICIO DE LA APLICACIÓN
+   ================================================== */
+
+render();
+
+</script>
+
+</body>
+</html>
